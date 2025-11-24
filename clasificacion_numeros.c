@@ -1,10 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
+#include "generador.h"
 
-#define N 15
-#define MIN_VAL 1
-#define MAX_VAL 100  /* rango de ejemplo, se puede ajustar */
+
 
 int suma_divisores_propios(int x) {
     if (x <= 1) 
@@ -21,13 +19,16 @@ int suma_divisores_propios(int x) {
 }
 
 int main(void) {
+    
+    int N=15;
     int arr[N];
-    srand((unsigned)time(NULL));
+    int numeros;
 
-    /* llenar el arreglo con números aleatorios */
-    for (int i = 0; i < N; ++i) {
-        arr[i] = (rand() % (MAX_VAL - MIN_VAL + 1)) + MIN_VAL;
+    for(int i=0; i < N; i++){
+        generar_numero(numeros);
+        arr[i] = (numeros%100) + 1;
     }
+
 
     /* imprimir arreglo */
     printf("El arreglo es: ");
